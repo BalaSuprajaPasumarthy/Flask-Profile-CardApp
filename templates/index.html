@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Profile Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Create Your Digital Profile</h1>
+    <p class="subtitle">
+        Generate a professional profile card using Flask.
+    </p>
+
+    <form action="/profile" method="POST">
+
+        <input type="text" name="name"
+               placeholder="👤 Full Name" required>
+
+        <input type="text" name="role"
+               placeholder="🚀 Role (AI Engineer, Developer, Student)"
+               required>
+
+        <input type="email" name="email"
+               placeholder="📧 Email Address" required>
+
+        <textarea name="bio" rows="4"
+                  placeholder="📝 Tell us about yourself..."
+                  required></textarea>
+
+        <input type="text" name="skills"
+               placeholder="💻 Skills (Python, Flask, AI, ML)"
+               required>
+
+        <input type="url" name="github"
+               placeholder="🐙 GitHub Profile URL">
+
+        <input type="url" name="linkedin"
+               placeholder="💼 LinkedIn Profile URL">
+
+        <input type="url" name="image_url"
+               placeholder="🖼️ Profile Image URL"
+               required>
+
+        <button type="submit">
+            Generate Profile Card
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

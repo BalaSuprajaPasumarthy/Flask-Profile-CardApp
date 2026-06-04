@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }}'s Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <img src="{{ image_url }}"
+             alt="Profile Image"
+             class="avatar">
+
+        <div class="user-info">
+            <h2>{{ name }}</h2>
+            <h4 class="role">{{ role }}</h4>
+        </div>
+
+    </div>
+
+    <div class="profile-section">
+        <h3>📖 About Me</h3>
+        <p>{{ bio }}</p>
+    </div>
+
+    <div class="profile-section">
+        <h3>📧 Contact</h3>
+        <p>{{ email }}</p>
+    </div>
+
+    <div class="profile-section">
+        <h3>💻 Skills</h3>
+
+        <div class="skills">
+            {% for skill in skills %}
+                <span class="skill">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3>🌐 Connect</h3>
+
+        <div class="links">
+
+            {% if github %}
+            <a href="{{ github }}" target="_blank">
+                GitHub
+            </a>
+            {% endif %}
+
+            {% if linkedin %}
+            <a href="{{ linkedin }}" target="_blank">
+                LinkedIn
+            </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <a href="/" class="back-btn">
+        Create Another Profile
+    </a>
+
+</div>
+
+</body>
+</html>
